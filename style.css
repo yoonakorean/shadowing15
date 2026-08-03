@@ -1,0 +1,438 @@
+:root {
+  --paper: #eff1ec;
+  --paper-card: #fbfaf6;
+  --ink: #24303b;
+  --ink-soft: #57636d;
+  --indigo: #2b4c7e;
+  --indigo-deep: #1d3557;
+  --hanko: #c1442d;
+  --moss: #6b8f71;
+  --gold: #c9a227;
+  --line: #d8d3c4;
+
+  --font-display: 'Shippori Mincho', 'Noto Serif JP', serif;
+  --font-body: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Noto Sans JP', sans-serif;
+  --font-trace: 'Klee One', 'Zen Maru Gothic', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+body {
+  background-image: radial-gradient(circle at 15% 8%, rgba(43, 76, 126, 0.05), transparent 40%),
+    radial-gradient(circle at 85% 92%, rgba(193, 68, 45, 0.05), transparent 40%);
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 32px 16px 64px;
+}
+
+.screen {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  letter-spacing: 0.2em;
+  font-size: 13px;
+  color: var(--indigo);
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  margin: 0 0 12px;
+  color: var(--indigo-deep);
+  letter-spacing: 0.04em;
+}
+
+.subtitle {
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 0 28px;
+}
+
+/* ---------- 開始畫面 ---------- */
+.start-cards {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+  width: 100%;
+}
+
+.info-card {
+  flex: 1;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 8px;
+}
+
+.info-icon {
+  font-size: 26px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.info-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.note {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  max-width: 420px;
+}
+
+/* ---------- 按鈕 ---------- */
+.btn {
+  font-family: var(--font-body);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--indigo);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--indigo-deep);
+}
+
+.btn-primary:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--indigo-deep);
+}
+
+.btn-lg {
+  padding: 16px 32px;
+  font-size: 18px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.btn-secondary {
+  background: var(--paper-card);
+  color: var(--indigo-deep);
+  border: 2px solid var(--indigo);
+  padding: 12px 22px;
+  font-size: 15px;
+}
+
+.btn-audio {
+  background: var(--paper-card);
+  color: var(--indigo-deep);
+  border: 2px solid var(--indigo);
+  padding: 10px 20px;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.btn-audio-lg {
+  font-size: 18px;
+  padding: 14px 28px;
+}
+
+.btn-small {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.btn-ok {
+  border-color: var(--moss);
+  color: var(--moss);
+}
+
+/* ---------- 進度條 ---------- */
+.progress-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.progress-label {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.progress-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--paper-card);
+  border: 2px solid var(--line);
+  color: var(--ink-soft);
+}
+
+.dot-active {
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+.dot-done {
+  background: var(--hanko);
+  border-color: var(--hanko);
+  color: #fff;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  width: 100%;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 28px 24px 32px;
+  box-shadow: 0 12px 30px rgba(29, 53, 87, 0.08);
+  position: relative;
+}
+
+.card-kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: var(--hanko);
+  font-weight: 700;
+}
+
+.kana-display {
+  font-family: var(--font-display);
+  font-size: 110px;
+  line-height: 1.1;
+  color: var(--indigo-deep);
+  margin: 6px 0 4px;
+}
+
+.romaji {
+  color: var(--ink-soft);
+  font-size: 15px;
+  margin: 0 0 18px;
+}
+
+.step-block {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+}
+
+.step-title {
+  font-size: 14px;
+  color: var(--indigo-deep);
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.shadow-status {
+  margin-top: 10px;
+  font-size: 14px;
+  min-height: 20px;
+}
+
+.shadow-status .ok {
+  color: var(--moss);
+  font-weight: 700;
+}
+
+.shadow-status .warn {
+  color: var(--hanko);
+}
+
+.self-check-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+/* ---------- 描寫畫布 ---------- */
+.trace-canvas-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.trace-canvas {
+  touch-action: none;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.trace-btns {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+/* ---------- 測驗卡 ---------- */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 10px 0 22px;
+}
+
+.option-btn {
+  font-family: var(--font-display);
+  font-size: 40px;
+  padding: 18px 0;
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  background: #fff;
+  color: var(--indigo-deep);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.option-btn:active {
+  transform: scale(0.97);
+}
+
+.option-btn.selected {
+  border-color: var(--indigo);
+  background: #eef2fa;
+}
+
+.option-btn.correct {
+  border-color: var(--moss);
+  background: #eef5ef;
+}
+
+.option-btn.wrong {
+  border-color: var(--hanko);
+  background: #fbeae6;
+}
+
+/* ---------- 過場 / 結束 ---------- */
+.intermission-screen {
+  padding-top: 40px;
+}
+
+.hanko-big {
+  font-family: var(--font-display);
+  width: 120px;
+  height: 120px;
+  border: 5px solid var(--hanko);
+  color: var(--hanko);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  margin-bottom: 28px;
+  transform: rotate(-6deg);
+  writing-mode: vertical-rl;
+}
+
+/* ---------- 印章動畫 ---------- */
+.hanko {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 64px;
+  height: 64px;
+  border: 3px solid var(--hanko);
+  color: var(--hanko);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+  writing-mode: vertical-rl;
+  transform: rotate(-10deg) scale(1);
+  animation: stamp-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-10deg) scale(2.4) translateY(-20px);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hanko {
+    animation: none;
+  }
+  .btn {
+    transition: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .kana-display {
+    font-size: 88px;
+  }
+  .card {
+    padding: 22px 16px 26px;
+  }
+  .start-cards {
+    flex-direction: column;
+  }
+}
+
+/* 鍵盤可視焦點 */
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
